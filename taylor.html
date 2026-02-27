@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Taylor Series Method</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.derivative-box{
+    margin-top:10px;
+}
+</style>
+</head>
+<body>
+
+<nav>
+<h2>Numerical Calculator</h2>
+<div>
+<a href="index.html">Home</a>
+<a href="gauss.html">Gauss</a>
+<a href="newton.html">Newton</a>
+</div>
+</nav>
+
+<div class="container">
+<h1>Taylor Series Method (Dynamic ODE)</h1>
+
+<div class="card">
+
+<p>Enter yₙ value</p>
+<input type="number" id="yn" placeholder="yₙ">
+
+<p>Enter step size (h)</p>
+<input type="number" id="h" placeholder="h">
+
+<h3>Derivatives</h3>
+
+<div id="derivatives"></div>
+
+<button onclick="addDerivative()">➕ Add Derivative</button>
+<br><br>
+<button onclick="calculateTaylor()">Calculate yₙ₊₁</button>
+
+<div class="result" id="result"></div>
+
+</div>
+</div>
+
+<script>
+
+let derivativeCount = 0;
+
+// Add new derivative input
+function addDerivative(){
+    derivativeCount++;
+
+    let container = document.getElementById("derivatives");
+
+    let div = document.createElement("div");
+    div.className = "derivative-box";
+
+    div.innerHTML = `
+        <label>y<sup>(${derivativeCount})</sup><sub>n</sub> :</label>
+        <input type="number" id="d${derivativeCount}" 
+        placeholder="Enter ${derivativeCount} order derivative">
+    `;
+
+    container.appendChild(div);
+}
+
+// Factorial function
+function factorial(n){
+    if(n<=1) return 1;
+    return n*factorial(n-1);
+}
+
+// Calculate Taylor Series
+function calculateTaylor(){
+
+    let yn = Number(document.getElementById("yn").value);
+    let h  = Number(document.getElementById("h").value);
+
+    let result = yn;
+
+    for(let i=1; i<=derivativeCount; i++){
+
+        let derivativeValue = Number(document.getElementById("d"+i).value);
+
+        result += (Math.pow(h,i)/factorial(i)) * derivativeValue;
+    }
+
+    document.getElementById("result").innerHTML =
+        "yₙ₊₁ = " + result.toFixed(6);
+}
+
+</script>
+
+<footer>
+© 2026 Numerical Analysis Project
+</footer>
+
+</body>
+</html>

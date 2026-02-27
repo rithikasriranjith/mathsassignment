@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Gauss Jordan Method</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+<h2>Numerical Calculator</h2>
+<div>
+<a href="index.html">Home</a>
+<a href="newton.html">Newton</a>
+<a href="taylor.html">Taylor</a>
+</div>
+</nav>
+
+<div class="container">
+<h1>Gauss-Jordan Method</h1>
+
+<div class="card">
+<textarea id="matrixInput" rows="5"
+placeholder="Example:
+2 1 5
+4 -6 -2"></textarea>
+<button onclick="gaussJordan()">Solve</button>
+<div class="result" id="result"></div>
+</div>
+
+</div>
+
+<script>
+function gaussJordan(){
+let input=document.getElementById("matrixInput").value.trim();
+let rows=input.split("\n").map(r=>r.split(" ").map(Number));
+let n=rows.length;
+
+for(let i=0;i<n;i++){
+let pivot=rows[i][i];
+for(let j=0;j<=n;j++) rows[i][j]/=pivot;
+
+for(let k=0;k<n;k++){
+if(k!=i){
+let factor=rows[k][i];
+for(let j=0;j<=n;j++)
+rows[k][j]-=factor*rows[i][j];
+}
+}
+}
+
+let solution="";
+for(let i=0;i<n;i++)
+solution+="x"+(i+1)+" = "+rows[i][n].toFixed(4)+"<br>";
+
+document.getElementById("result").innerHTML=solution;
+}
+</script>
+
+<footer>
+© 2026 Numerical Analysis Project
+</footer>
+
+</body>
+</html>

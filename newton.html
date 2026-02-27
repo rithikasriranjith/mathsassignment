@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Newton Backward</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+<h2>Numerical Calculator</h2>
+<div>
+<a href="index.html">Home</a>
+<a href="gauss.html">Gauss</a>
+<a href="taylor.html">Taylor</a>
+</div>
+</nav>
+
+<div class="container">
+<h1>Newton's Backward Interpolation</h1>
+
+<div class="card">
+<input type="text" id="xValues" placeholder="X values: 1,2,3">
+<input type="text" id="yValues" placeholder="Y values: 1,8,27">
+<input type="number" id="value" placeholder="Value to interpolate">
+<button onclick="calculate()">Calculate</button>
+<div class="result" id="result"></div>
+</div>
+
+</div>
+
+<script>
+function calculate(){
+let x=document.getElementById("xValues").value.split(",").map(Number);
+let y=document.getElementById("yValues").value.split(",").map(Number);
+let val=Number(document.getElementById("value").value);
+
+let h=x[1]-x[0];
+let n=x.length;
+let diff=[y];
+
+for(let i=1;i<n;i++){
+diff[i]=[];
+for(let j=0;j<n-i;j++)
+diff[i][j]=diff[i-1][j+1]-diff[i-1][j];
+}
+
+let p=(val-x[n-1])/h;
+let result=y[n-1];
+let fact=1,pTerm=1;
+
+for(let i=1;i<n;i++){
+pTerm*=(p+i-1);
+fact*=i;
+result+=pTerm*diff[i][n-i-1]/fact;
+}
+
+document.getElementById("result").innerHTML=
+"Interpolated Value = "+result.toFixed(4);
+}
+</script>
+
+<footer>
+© 2026 Numerical Analysis Project
+</footer>
+
+</body>
+</html>
